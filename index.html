@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Lab</title>
+
+<script src="https://unpkg.com/cytoscape@3.24.0/dist/cytoscape.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#1e293b,#020617);
+  font-family:system-ui,sans-serif;
+  color:#e5e7eb;
+}
+
+.app{
+  width:90vw;
+  max-width:1200px;
+  height:92vh;
+  background:#020617;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  padding:16px;
+  gap:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+header{
+  font-size:22px;
+  font-weight:700;
+  padding:12px;
+  border-radius:14px;
+  background:linear-gradient(90deg,#2563eb,#22c55e);
+  text-align:center;
+}
+
+.main{
+  display:flex;
+  gap:12px;
+  flex:1;
+}
+
+/* LEFT PANEL */
+.controls{
+  width:360px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#020617;
+  border:1px solid #1e293b;
+  border-radius:16px;
+  padding:12px;
+}
+
+textarea,input{
+  width:100%;
+  background:#020617;
+  color:#e5e7eb;
+  border:1px solid #1e293b;
+  border-radius:10px;
+  padding:8px;
+  font-family:monospace;
+}
+
+.row{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+button{
+  border-radius:999px;
+  padding:6px 12px;
+  background:#020617;
+  color:#e5e7eb;
+  border:1px solid #1e293b;
+  cursor:pointer;
+  font-size:13px;
+}
+
+button.primary{
+  background:linear-gradient(90deg,#2563eb,#22c55e);
+  border:none;
+  color:#fff;
+  font-weight:600;
+}
+
+pre{
+  background:#020617;
+  border:1px solid #1e293b;
+  border-radius:10px;
+  padding:8px;
+  font-size:12px;
+  height:160px;
+  overflow:auto;
+}
+
+/* GRAPH */
+.graph{
+  flex:1;
+  background:#fff;
+  border-radius:16px;
+  padding:6px;
+}
+
+#cy{
+  width:100%;
+  height:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<header>Graph Lab – Trực quan hóa & Thuật toán đồ thị</header>
+
+<div class="main">
+
+<!-- ================= LEFT CONTROL ================= -->
+<div class="controls">
+<label style="display:flex;gap:6px;align-items:center">
+  <input type="checkbox" id="directed">
+  Đồ thị có hướng
+</label>
+<b>Danh sách cạnh (u v w)</b>
+<textarea id="edgeText" rows="6">A B 4
+B C 2
+A C 7
+C D 1</textarea>
+
+<button class="primary" id="btn-draw">Vẽ đồ thị</button>
+<button id="btn-edgelist">Danh sách cạnh</button>
+
+<hr>
+
+<b>Tham số thuật toán</b>
+<input id="start" placeholder="Đỉnh bắt đầu (VD: A)">
+<input id="target" placeholder="Đỉnh đích (VD: D)">
+
+<div class="row">
+  <button data-algo="bfs">BFS</button>
+  <button data-algo="dfs">DFS</button>
+  <button data-algo="dijkstra">Dijkstra</button>
+</div>
+
+<div class="row">
+  <button data-algo="prim">Prim (MST)</button>
+  <button data-algo="kruskal">Kruskal (MST)</button>
+</div>
+<div class="row">
+  <button data-algo="bipartite">Bipartite?</button>
+  <button data-algo="ford">Ford–Fulkerson</button>
+</div>
+
+<div class="row">
+  <button data-algo="fleury">Fleury</button>
+  <button data-algo="hierholzer">Hierholzer</button>
+</div>
+<div class="row">
+  <button id="btn-save">💾 Lưu đồ thị</button>
+  <button id="btn-load">📂 Tải đồ thị</button>
+</div>
+<hr>
+<b>Chuyển đổi biểu diễn</b>
+<div class="row">
+  <button id="btn-adjlist">Danh sách kề</button>
+  <button id="btn-matrix">Ma trận kề</button>
+</div>
+
+<b>Kết quả</b>
+<pre id="result">Chưa chạy</pre>
+
+</div>
+
+<!-- ================= GRAPH ================= -->
+<div class="graph">
+  <div id="cy"></div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="/static/jsapi.js"></script>
+<script src="/static/draw.js"></script>
+<script src="/static/graph-ui.js"></script>
+
+</body>
+</html>
